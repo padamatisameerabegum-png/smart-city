@@ -16,7 +16,12 @@ npm run install:all
 npm run dev
 ```
 
-Open **http://localhost:5174** in your browser. The Vite proxy forwards `/api` and `/uploads` to the backend on port 5000.
+Open **http://localhost:5174** in your browser. During local development, Vite proxies `/api` and `/uploads` to `http://localhost:5050`.
+
+## Deployed backend
+The production frontend uses `https://smart-city-backend-ihw6.onrender.com` by default. To point it at another API, set `VITE_API_BASE_URL` in the frontend build environment (for example, your static hosting provider) to the backend origin, with no trailing slash. Leave it unset for local development so Vite uses its local proxy.
+
+On Render, set `CLIENT_URL=https://smart-city-rho-six.vercel.app` (add other frontend origins comma-separated if needed). Set `MONGODB_URI` and a strong `JWT_SECRET` (at least 32 characters) in Render's backend environment. Production now refuses to start if MongoDB is absent/unavailable or the JWT secret is missing/weak, instead of silently using local JSON or a fallback signing key. Do not put server secrets in frontend `VITE_*` variables.
 
 ## Connecting MongoDB Atlas
 Edit `server/.env` and set your MongoDB Atlas connection string:

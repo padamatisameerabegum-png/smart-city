@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { PriorityBadge, StatusBadge } from './StatusBadge.jsx';
 import { COMPLAINT_STATUSES, DEPARTMENTS, ROLES, STATUS_LABELS } from '../constants/roles.js';
-import { apiRequest } from '../api/client.js';
+import { apiRequest, getApiAssetUrl } from '../api/client.js';
 
 export function ComplaintModal({ complaint, user, assignees = [], onClose, onUpdated }) {
   const [status, setStatus] = useState(complaint?.status || 'IN_PROGRESS');
@@ -171,7 +171,7 @@ export function ComplaintModal({ complaint, user, assignees = [], onClose, onUpd
                     Uploaded Evidence Photo
                   </h3>
                   <img
-                    src={complaint.imageUrl}
+                    src={getApiAssetUrl(complaint.imageUrl)}
                     alt={complaint.title}
                     className="w-full max-h-64 object-cover rounded-2xl border border-slate-200"
                   />

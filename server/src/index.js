@@ -25,7 +25,8 @@ app.use(
 
 // CORS configuration
 const allowedOrigins = [
-  ENV.CLIENT_URL,
+  ...ENV.CLIENT_URL.split(',').map((origin) => origin.trim()).filter(Boolean),
+  'https://smart-city-rho-six.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:5174',
@@ -39,7 +40,7 @@ app.use(
       if (!origin || allowedOrigins.includes(origin)) {
         return callback(null, true);
       }
-      return callback(null, ENV.NODE_ENV !== 'production');
+      return callback(new Error(`Origin ${origin} is not allowed by CORS`));
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
@@ -77,6 +78,9 @@ app.use(notFoundHandler);
 app.use(errorHandler);
 
 async function start() {
+  if (ENV.NODE_ENV === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)) {
+    throw new Error('JWT_SECRET must be set to a strong secret of at least 32 characters in production.');
+  }
   await connectDatabase();
   if (ENV.AUTO_SEED) {
     await seedDatabase();

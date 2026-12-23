@@ -52,8 +52,15 @@ export async function connectDatabase() {
       console.log('[DB] Connected to MongoDB Atlas successfully.');
       return 'mongo';
     } catch (err) {
+      if (ENV.NODE_ENV === 'production') {
+        throw new Error('MongoDB connection failed in production. Check Atlas network access and Render environment variable configuration.');
+      }
       console.warn(`[DB] MongoDB connection failed (${err.message}). Falling back to local persistent JSON store.`);
     }
+  }
+
+  if (ENV.NODE_ENV === 'production') {
+    throw new Error('MONGODB_URI must be configured in production. Refusing to start with an ephemeral local database.');
   }
 
   dbMode = 'local';

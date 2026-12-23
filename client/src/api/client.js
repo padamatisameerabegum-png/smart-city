@@ -1,4 +1,11 @@
 const TOKEN_KEY = 'smartcity_auth_token';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? '' : 'https://smart-city-backend-ihw6.onrender.com')).replace(/\/$/, '');
+
+export function getApiAssetUrl(path) {
+  if (!path || /^https?:\/\//i.test(path)) return path;
+  return `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+}
 
 export function getStoredToken() {
   try {
@@ -27,7 +34,7 @@ export async function apiRequest(endpoint, { method = 'GET', body, isFormData = 
     headers['Content-Type'] = 'application/json';
   }
 
-  const response = await fetch(`/api${endpoint}`, {
+  const response = await fetch(`${API_BASE_URL}/api${endpoint}`, {
     method,
     headers,
     credentials: 'include',
